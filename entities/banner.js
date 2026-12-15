@@ -28,11 +28,15 @@ const Banner = new EntitySchema({
     },
     createdAt: {
       name: 'created_at',
-      type: 'timestamptz'
+      type: 'timestamptz',
+      createDate: true,
+      default: () => 'now()'
     },
     updatedAt: {
       name: 'updated_at',
-      type: 'timestamptz'
+      type: 'timestamptz',
+      updateDate: true,
+      default: () => 'now()'
     },
     updatedById: {
       name: 'updated_by',

@@ -9,11 +9,10 @@ test('cart list maps database products to frontend cart items', async () => {
         goods_id: 2,
         count: 3,
         name: 'Coffee',
-        link: '/store/2',
-        img: '/storeGoods/coffeeA.jpg',
+        cover: '/storeGoods/coffeeA.jpg',
         price: 300,
         sale: 250,
-        type: 1,
+        category: 1,
         tags: [1]
       }]
     }
@@ -26,10 +25,10 @@ test('cart list maps database products to frontend cart items', async () => {
     checked: true,
     name: 'Coffee',
     link: '/store/2',
-    img: 'img/storeGoods/coffeeA',
+    cover: 'img/storeGoods/coffeeA',
     price: 300,
     onSale: 250,
-    type: 1,
+    category: 1,
     tag: [1]
   })
 })
@@ -48,6 +47,22 @@ test('cart update and removal reject missing items', async () => {
       remove: async () => false
     }
   })
-  await assert.rejects(service.updateItem('user-id', 2, 3), (err) => err.statusCode === 404)
+  await assert.rejects(service.updateItem('user-id', 2, 3), {
+    statusCode: 404, message: 'Cart item not found or unavailable'
+  })
   await assert.rejects(service.removeItem('user-id', 2), (err) => err.statusCode === 404)
+})
+
+test('cart writes report stock conflicts', async () => {
+  const details = [{ goodsId: 2, requested: 3, available: 2 }]
+  const shortage = { error: 'stock', details }
+  const service = createCartService({
+    cartRepository: {
+      add: async () => shortage,
+      updateCount: async () => shortage
+    }
+  })
+  const expected = { statusCode: 409, message: 'Insufficient stock', details }
+  await assert.rejects(service.addItem('user-id', 2), expected)
+  await assert.rejects(service.updateItem('user-id', 2, 3), expected)
 })

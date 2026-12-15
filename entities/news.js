@@ -21,10 +21,18 @@ const News = new EntitySchema({
     },
     createdAt: {
       name: 'created_at',
-      type: 'timestamptz'
+      type: 'timestamptz',
+      createDate: true,
+      default: () => 'now()'
     },
     status: {
       type: 'boolean'
+    },
+    updatedAt: {
+      name: 'updated_at',
+      type: 'timestamptz',
+      updateDate: true,
+      default: () => 'now()'
     },
     updatedById: {
       name: 'updated_by',

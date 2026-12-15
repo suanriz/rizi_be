@@ -9,11 +9,11 @@ const toFrontendImage = (path) => {
 const mapListItem = (item) => ({
   id: item.id,
   name: item.name,
-  link: item.link,
-  img: toFrontendImage(item.img),
+  link: toGoodsLink(item.id),
+  cover: toFrontendImage(item.cover),
   price: item.price,
   ...(item.sale < item.price ? { onSale: item.sale } : {}),
-  type: item.type,
+  category: item.category,
   tag: item.tags.map(Number)
 })
 
@@ -29,7 +29,7 @@ const createGoodsService = ({ goodsRepository }) => ({
     return {
       ...mapListItem(item),
       detail: {
-        imgs: item.images.map(toFrontendImage),
+        imgs: item.images.filter((path) => path !== item.cover).map(toFrontendImage),
         features: {
           flavor: item.flavor,
           flavorDetail: item.flavor_detail,
@@ -54,9 +54,12 @@ const createGoodsService = ({ goodsRepository }) => ({
   },
 
   async remove (id) {
-    const goods = await goodsRepository.findById(id)
-    if (!goods) throw appError(404, 'Goods not found')
-    throw appError(409, 'Goods cannot be deleted; set status to disabled instead')
+    const result = await goodsRepository.remove(id)
+    handleWriteError(result)
+    if (result.error === 'published' || result.error === 'referenced') {
+      throw appError(409, 'Goods cannot be deleted while published or referenced by a cart or order')
+    }
+    return { id: result.id }
   }
 })
 
@@ -66,4 +69,6 @@ const handleWriteError = (result) => {
   if (result.error === 'tag') throw appError(400, `Goods tag ${result.value} does not exist`)
 }
 
-module.exports = { createGoodsService, toFrontendImage, mapListItem }
+const toGoodsLink = (id) => `/store/${id}`
+
+module.exports = { createGoodsService, toFrontendImage, toGoodsLink, mapListItem }

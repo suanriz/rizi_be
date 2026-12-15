@@ -5,7 +5,7 @@ const CartItem = new EntitySchema({
   tableName: 'cart_items',
   indices: [
     { name: 'uq_cart_items_user_goods', columns: ['userId', 'goodsId'], unique: true },
-    { name: 'idx_cart_items_user_id', columns: ['userId'] }
+    { name: 'cart_item_index_1', columns: ['userId'] }
   ],
   checks: [
     { name: 'chk_cart_items_count', expression: '"count" BETWEEN 1 AND 999' }
@@ -22,7 +22,7 @@ const CartItem = new EntitySchema({
     user: {
       type: 'many-to-one',
       target: 'User',
-      joinColumn: { name: 'user_id', referencedColumnName: 'id', foreignKeyConstraintName: 'fk_cart_items_user_id_users' },
+      joinColumn: { name: 'user_id', referencedColumnName: 'id', foreignKeyConstraintName: 'fk_cart_item_userId_users' },
       nullable: false,
       onUpdate: 'NO ACTION',
       onDelete: 'CASCADE'
@@ -30,7 +30,7 @@ const CartItem = new EntitySchema({
     goods: {
       type: 'many-to-one',
       target: 'Goods',
-      joinColumn: { name: 'goods_id', referencedColumnName: 'id', foreignKeyConstraintName: 'fk_cart_items_goods_id_goods' },
+      joinColumn: { name: 'goods_id', referencedColumnName: 'id', foreignKeyConstraintName: 'fk_cart_item_goods_id_goods' },
       nullable: false,
       onUpdate: 'NO ACTION',
       onDelete: 'NO ACTION'

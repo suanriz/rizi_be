@@ -22,7 +22,9 @@ const Order = new EntitySchema({
     },
     createdAt: {
       name: 'created_at',
-      type: 'timestamptz'
+      type: 'timestamptz',
+      createDate: true,
+      default: () => 'now()'
     },
     shippedAt: {
       name: 'shipped_at',

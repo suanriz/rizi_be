@@ -2,8 +2,7 @@
   {
     "id": 1,
     "name": "衣索比亞 厭氧日曬 罕貝拉 瓦米納鎮 迪奇朵村",
-    "link": "/store/1",
-    "img": "img/storeGoods/coffeeE",
+    "cover": "img/storeGoods/coffeeE",
     "price": 260,
     "onSale": 230,
     "type": 1,
@@ -30,8 +29,7 @@
   {
     "id": 2,
     "name": "瓜地馬拉 水洗 Rosma莊園 Maragogype種",
-    "link": "/store/2",
-    "img": "img/storeGoods/coffeeJ",
+    "cover": "img/storeGoods/coffeeJ",
     "price": 220,
     "type": 2,
     "tag": [
@@ -56,8 +54,7 @@
   {
     "id": 3,
     "name": "印尼 曼特寧 半水洗",
-    "link": "/store/3",
-    "img": "img/storeGoods/coffeeF",
+    "cover": "img/storeGoods/coffeeF",
     "price": 200,
     "type": 3,
     "tag": [
@@ -82,8 +79,7 @@
   {
     "id": 4,
     "name": "肯亞 AA Top Kamwangi",
-    "link": "/store/4",
-    "img": "img/storeGoods/coffeeG",
+    "cover": "img/storeGoods/coffeeG",
     "price": 250,
     "type": 1,
     "tag": [
@@ -109,8 +105,7 @@
   {
     "id": 5,
     "name": "宏都拉斯 水洗 El Puente莊園",
-    "link": "/store/5",
-    "img": "img/storeGoods/coffeeH",
+    "cover": "img/storeGoods/coffeeH",
     "price": 230,
     "type": 1,
     "tag": [],
@@ -133,8 +128,7 @@
   {
     "id": 6,
     "name": "哥倫比亞 日曬 Pink Bourbon",
-    "link": "/store/6",
-    "img": "img/storeGoods/coffeeJ",
+    "cover": "img/storeGoods/coffeeJ",
     "price": 280,
     "onSale": 250,
     "type": 1,
@@ -158,8 +152,7 @@
   {
     "id": 7,
     "name": "巴西 Pulped Natural Yellow Bourbon",
-    "link": "/store/7",
-    "img": "img/storeGoods/coffeeF",
+    "cover": "img/storeGoods/coffeeF",
     "price": 210,
     "type": 2,
     "tag": [
@@ -184,8 +177,7 @@
   {
     "id": 8,
     "name": "薩爾瓦多 黑蜜處理 Pacamara",
-    "link": "/store/8",
-    "img": "img/storeGoods/coffeeI",
+    "cover": "img/storeGoods/coffeeI",
     "price": 300,
     "onSale": 280,
     "type": 2,
@@ -209,8 +201,7 @@
   {
     "id": 9,
     "name": "巴拿馬 翡翠莊園 Hacienda La Esmeralda",
-    "link": "/store/9",
-    "img": "img/storeGoods/coffeeG",
+    "cover": "img/storeGoods/coffeeG",
     "price": 400,
     "type": 1,
     "tag": [],
@@ -233,8 +224,7 @@
   {
     "id": 10,
     "name": "印度 雨季馬拉巴 Malabar Monsooned",
-    "link": "/store/10",
-    "img": "img/storeGoods/coffeeE",
+    "cover": "img/storeGoods/coffeeE",
     "price": 200,
     "type": 3,
     "tag": [
@@ -259,8 +249,7 @@
   {
     "id": 11,
     "name": "威士忌酒漬咖啡禮盒 限量瓶裝豆版",
-    "link": "/store/11",
-    "img": "img/storeGoods/coffeeK",
+    "cover": "img/storeGoods/coffeeK",
     "price": 600,
     "onSale": 520,
     "type": 4,
@@ -284,8 +273,7 @@
   {
     "id": 12,
     "name": "璀璨之星濾掛咖啡禮盒(18入) 隨機口味各3包",
-    "link": "/store/12",
-    "img": "img/storeGoods/coffeeK",
+    "cover": "img/storeGoods/coffeeK",
     "price": 480,
     "type": 4,
     "tag": [],

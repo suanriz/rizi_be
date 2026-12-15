@@ -17,10 +17,6 @@ const Goods = new EntitySchema({
       type: 'varchar',
       length: 50
     },
-    link: {
-      type: 'varchar',
-      length: 255
-    },
     price: {
       type: 'integer'
     },
@@ -35,11 +31,15 @@ const Goods = new EntitySchema({
     },
     createdAt: {
       name: 'created_at',
-      type: 'timestamptz'
+      type: 'timestamptz',
+      createDate: true,
+      default: () => 'now()'
     },
     updatedAt: {
       name: 'updated_at',
-      type: 'timestamptz'
+      type: 'timestamptz',
+      updateDate: true,
+      default: () => 'now()'
     }
   },
   relations: {

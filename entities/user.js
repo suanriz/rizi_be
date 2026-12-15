@@ -34,7 +34,14 @@ const User = new EntitySchema({
     },
     password: {
       type: 'varchar',
-      length: 255
+      length: 255,
+      nullable: true
+    },
+    googleSub: {
+      name: 'google_sub',
+      type: 'varchar',
+      length: 255,
+      nullable: true
     },
     lastLoginAt: {
       name: 'last_login_at',
@@ -52,6 +59,9 @@ const User = new EntitySchema({
       nullable: true
     }
   },
+  uniques: [
+    { name: 'uq_users_google_sub', columns: ['googleSub'] }
+  ],
   relations: {
     updatedBy: {
       type: 'many-to-one',

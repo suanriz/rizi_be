@@ -63,9 +63,10 @@ test('staff login accepts a staff account', async () => {
   assert.equal(result.user.accountType, 'staff')
 })
 
-test('login rejects wrong passwords, account types, inactive and missing users', async (context) => {
+test('login rejects invalid credentials, including accounts without a password', async (context) => {
   const cases = [
     { name: 'wrong password', user: await createUser(), password: 'wrong-password', accountType: 'customer' },
+    { name: 'Google-only account', user: await createUser({ password: null, googleSub: 'google-test-subject' }), password: 'password123', accountType: 'customer' },
     { name: 'wrong account type', user: await createUser(), password: 'password123', accountType: 'staff' },
     { name: 'inactive account', user: await createUser({ status: false }), password: 'password123', accountType: 'customer' },
     { name: 'missing account', user: null, password: 'password123', accountType: 'customer' }

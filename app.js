@@ -20,6 +20,10 @@ const { createCartRouter } = require('./routes/cart')
 const { createCartController } = require('./controllers/cart')
 const { createCartService } = require('./services/cart')
 const { cartRepository } = require('./repositories/cart')
+const { createOrderRouter } = require('./routes/order')
+const { createOrderController } = require('./controllers/order')
+const { createOrderService } = require('./services/order')
+const { orderRepository } = require('./repositories/order')
 
 const createApp = (dependencies = {}) => {
   const app = express()
@@ -40,6 +44,8 @@ const createApp = (dependencies = {}) => {
   const goodsController = createGoodsController({ goodsService })
   const cartService = dependencies.cartService || createCartService({ cartRepository })
   const cartController = createCartController({ cartService })
+  const orderService = dependencies.orderService || createOrderService({ orderRepository })
+  const orderController = createOrderController({ orderService })
   const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 10,
@@ -50,10 +56,10 @@ const createApp = (dependencies = {}) => {
 
   app.disable('x-powered-by')
   app.use(helmet())
-  app.use(cors())
+  app.use(cors({ origin: config.web.corsOrigins }))
   app.use(express.json({ limit: '10kb' }))
 
-  app.get('/healthcheck', async (_req, res) => {
+  app.get('/api/health', async (_req, res) => {
     try {
       await dataSource.query('SELECT 1')
       res.status(200).send('OK')
@@ -73,6 +79,7 @@ const createApp = (dependencies = {}) => {
   app.use('/api/v1/staff/login', loginLimiter, createLoginRouter({ loginController: staffLoginController }))
   app.use('/api/v1/goods', createGoodsRouter({ goodsController }))
   app.use('/api/v1/cart', createCartRouter({ cartController }))
+  app.use('/api/v1/orders', createOrderRouter({ orderController }))
 
   app.use((_req, _res, next) => {
     next(appError(404, 'Page not found'))

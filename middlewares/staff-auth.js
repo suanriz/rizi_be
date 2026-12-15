@@ -1,13 +1,14 @@
 const jwt = require('jsonwebtoken')
 const config = require('../config')
 const appError = require('../utils/appError')
+const authenticationError = () => appError(401, 'Authentication required')
 
 const staffAuth = (req, _res, next) => {
   const authorization = req.get('authorization')
   const [scheme, token] = authorization?.split(' ') || []
 
   if (scheme !== 'Bearer' || !token) {
-    throw appError(401, 'Authentication required')
+    throw authenticationError()
   }
 
   try {
@@ -21,7 +22,7 @@ const staffAuth = (req, _res, next) => {
     if (err.statusCode) {
       throw err
     }
-    throw appError(401, 'Invalid or expired token')
+    throw authenticationError()
   }
 }
 

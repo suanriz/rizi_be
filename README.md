@@ -49,7 +49,7 @@ pnpm migration:run
 pnpm seed
 ```
 
-`pnpm seed` 會建立系統基礎資料、商品資料，以及 `.env` 中 `ADMIN_EMAIL`、`ADMIN_PASSWORD` 所指定的管理員帳號。
+`pnpm seed` 會建立系統基礎資料及商品資料。管理員帳號需另外手動建立。
 
 ### 5. 啟動開發伺服器
 
@@ -60,7 +60,7 @@ pnpm dev
 預設服務位址為 `http://localhost:5050`，可透過以下端點確認 API 與資料庫是否正常：
 
 ```text
-GET http://localhost:5050/healthcheck
+GET http://localhost:5050/api/health
 ```
 
 回傳 `OK` 代表服務與資料庫連線正常。

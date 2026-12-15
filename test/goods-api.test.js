@@ -5,15 +5,15 @@ const config = require('../config')
 const { createApp } = require('../app')
 
 const validGoodsBody = {
-  title: 'Test goods',
-  link: '/store/1',
+  stock: 0,
+  name: 'Test goods',
   price: 300,
   onSale: 250,
   category: 1,
   tag: [1, 2],
   cover: '/storeGoods/cover.jpg',
-  otherImgs: ['/storeGoods/1.jpg', '/storeGoods/2.jpg', '/storeGoods/3.jpg', '/storeGoods/4.jpg'],
-  status: 1,
+  imgs: ['/storeGoods/1.jpg', '/storeGoods/2.jpg', '/storeGoods/3.jpg', '/storeGoods/4.jpg'],
+  status: true,
   flavor: 'Berry',
   flavorDetail: 'Berry flavor',
   roast: 'Light',
@@ -42,29 +42,39 @@ test('public goods list and detail do not require authentication', async () => {
     getDetail: async (id) => ({ id, name: 'Coffee' })
   }
   await withServer(goodsService, async (baseUrl) => {
-    const listResponse = await fetch(`${baseUrl}/api/v1/goods?page=2&pageSize=6&type=1&keyword=Coffee`)
+    const listResponse = await fetch(`${baseUrl}/api/v1/goods?page=2&pageSize=6&category=1&keyword=Coffee`)
     const detailResponse = await fetch(`${baseUrl}/api/v1/goods/3`)
     const listBody = await listResponse.json()
 
     assert.equal(listResponse.status, 200)
-    assert.deepEqual(listBody.data.query, { page: 2, pageSize: 6, type: 1, keyword: 'Coffee' })
+    assert.deepEqual(listBody.data.query, { page: 2, pageSize: 6, category: 1, keyword: 'Coffee' })
     assert.equal(detailResponse.status, 200)
   })
 })
 
-test('goods writes reject missing and customer tokens', async () => {
+test('goods writes use one 401 response for unusable credentials and 403 for customers', async () => {
   const goodsService = { create: async () => assert.fail('unauthorized request must not reach service') }
   await withServer(goodsService, async (baseUrl) => {
-    const missingToken = await fetch(`${baseUrl}/api/v1/goods`, {
-      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(validGoodsBody)
-    })
+    const expired = jwt.sign(
+      { sub: 'user-id', accountType: 'staff' },
+      config.secret.jwtSecret,
+      { expiresIn: -1 }
+    )
+    for (const authorization of [undefined, 'Basic invalid', 'Bearer invalid', `Bearer ${expired}`]) {
+      const headers = { 'content-type': 'application/json' }
+      if (authorization) headers.authorization = authorization
+      const response = await fetch(`${baseUrl}/api/v1/goods`, {
+        method: 'POST', headers, body: JSON.stringify(validGoodsBody)
+      })
+      assert.equal(response.status, 401)
+      assert.deepEqual(await response.json(), { status: 'failed', message: 'Authentication required' })
+    }
     const customerToken = await fetch(`${baseUrl}/api/v1/goods`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: `Bearer ${tokenFor('customer')}` },
       body: JSON.stringify(validGoodsBody)
     })
 
-    assert.equal(missingToken.status, 401)
     assert.equal(customerToken.status, 403)
   })
 })
@@ -72,13 +82,11 @@ test('goods writes reject missing and customer tokens', async () => {
 test('staff token can create, update and request deletion', async () => {
   const calls = []
   const goodsService = {
-    create: async (_input, userId) => { calls.push(['create', userId]); return { id: 1 } },
-    update: async (id, _input, userId) => { calls.push(['update', id, userId]); return { id } },
+    create: async (input, userId) => { calls.push(['create', userId, input.status]); return { id: 1 } },
+    update: async (id, input, userId) => { calls.push(['update', id, userId, input.status]); return { id } },
     remove: async (id) => {
       calls.push(['remove', id])
-      const error = new Error('Goods cannot be deleted; set status to disabled instead')
-      error.statusCode = 409
-      throw error
+      return { id }
     }
   }
   const headers = {
@@ -87,14 +95,32 @@ test('staff token can create, update and request deletion', async () => {
   }
 
   await withServer(goodsService, async (baseUrl) => {
+    const missingStock = await fetch(`${baseUrl}/api/v1/goods`, {
+      method: 'POST', headers, body: JSON.stringify({ ...validGoodsBody, stock: undefined })
+    })
+    assert.equal(missingStock.status, 400)
+    assert.deepEqual((await missingStock.json()).details, [{ field: 'stock', message: 'Stock is required' }])
+
     const created = await fetch(`${baseUrl}/api/v1/goods`, { method: 'POST', headers, body: JSON.stringify(validGoodsBody) })
-    const updated = await fetch(`${baseUrl}/api/v1/goods/1`, { method: 'PATCH', headers, body: JSON.stringify(validGoodsBody) })
+    const updated = await fetch(`${baseUrl}/api/v1/goods/1`, {
+      method: 'PATCH', headers, body: JSON.stringify({ ...validGoodsBody, status: false, stock: undefined })
+    })
+    for (const [method, path] of [['POST', '/goods'], ['PATCH', '/goods/1']]) {
+      const invalid = await fetch(`${baseUrl}/api/v1${path}`, {
+        method, headers, body: JSON.stringify({ ...validGoodsBody, status: 0 })
+      })
+      assert.equal(invalid.status, 400)
+      assert.deepEqual((await invalid.json()).details, [{ field: 'status', message: 'Status must be a boolean' }])
+    }
     const deleted = await fetch(`${baseUrl}/api/v1/goods/1`, { method: 'DELETE', headers })
 
     assert.equal(created.status, 201)
     assert.equal(updated.status, 200)
-    assert.equal(deleted.status, 409)
+    assert.equal(deleted.status, 200)
+    for (const response of [created, updated, deleted]) {
+      assert.deepEqual(await response.json(), { status: 'success', data: { id: 1 } })
+    }
   })
 
-  assert.deepEqual(calls, [['create', 'user-id'], ['update', 1, 'user-id'], ['remove', 1]])
+  assert.deepEqual(calls, [['create', 'user-id', true], ['update', 1, 'user-id', false], ['remove', 1]])
 })

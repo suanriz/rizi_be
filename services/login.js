@@ -11,7 +11,7 @@ const createLoginService = ({ userRepository, jwtSecret, jwtExpiresIn }) => ({
     }
 
     const user = await userRepository.findByEmail(email)
-    const isValidPassword = user ? await bcrypt.compare(password, user.password) : false
+    const isValidPassword = user?.password ? await bcrypt.compare(password, user.password) : false
 
     if (!user || !isValidPassword || user.accountType !== accountType || !user.status) {
       throw appError(401, INVALID_CREDENTIALS_MESSAGE)

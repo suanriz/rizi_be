@@ -1,7 +1,10 @@
 require('dotenv').config()
 module.exports = {
   web: {
-    port: Number(process.env.PORT) || 5050
+    port: Number(process.env.PORT) || 5050,
+    corsOrigins: [
+      'https://suanriz.github.io'
+    ]
   },
   db: {
     host: process.env.DB_HOST,
@@ -17,9 +20,5 @@ module.exports = {
   secret: {
     jwtSecret: process.env.JWT_SECRET,
     jwtExpiresIn: process.env.JWT_EXPIRES_IN || '14d'
-  },
-  admin: {
-    email: process.env.ADMIN_EMAIL,
-    password: process.env.ADMIN_PASSWORD
   }
 }

@@ -11,9 +11,9 @@ test('goods seed contains the 12 existing products in the current database shape
     assert.equal(Number.isInteger(goods.sale), true)
     assert.equal(goods.sale <= goods.price, true)
     assert.equal(Number.isInteger(goods.info.acidity), true)
-    assert.equal(goods.images.includes(goods.cover), true)
-    assert.equal(new Set(goods.images).size, goods.images.length)
-    assert.equal(goods.link, `https://suanriz.github.io/rizi/store/${goods.id}`)
+    assert.equal(goods.imgs.includes(goods.cover), false)
+    assert.equal(new Set(goods.imgs).size, goods.imgs.length)
+    assert.equal(Object.hasOwn(goods, 'link'), false)
     assert.equal(goods.categoryId >= 1 && goods.categoryId <= 4, true)
     assert.equal(goods.tagIds.every((tagId) => tagId === 1 || tagId === 2), true)
   }
@@ -27,16 +27,16 @@ test('goods seed maps frontend tag and image formats to backend values', () => {
     onSale: 180,
     type: 2,
     tag: [0, 1],
-    img: 'img/storeGoods/coffeeA',
+    cover: 'img/storeGoods/coffeeA',
     detail: {
-      imgs: ['img/storeGoods/coffeeA', 'img/storeGoods/coffeeA'],
+      imgs: ['img/storeGoods/coffeeA', 'img/storeGoods/coffeeB', 'img/storeGoods/coffeeB'],
       features: { flavor: 'A', flavorDetail: 'B', roast: 'C', acidity: '5分' },
       info: 'Info'
     }
   }])
 
   assert.deepEqual(goods.tagIds, [1, 2])
-  assert.deepEqual(goods.images, ['/storeGoods/coffeeA.jpg'])
+  assert.deepEqual(goods.imgs, ['/storeGoods/coffeeB.jpg'])
   assert.equal(goods.cover, '/storeGoods/coffeeA.jpg')
   assert.equal(goods.info.acidity, 5)
 })

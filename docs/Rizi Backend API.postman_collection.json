@@ -621,7 +621,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/goods?page={{page}}&pageSize={{pageSize}}&type={{goodsType}}",
+              "raw": "{{baseUrl}}/api/v1/goods?page={{page}}&pageSize={{pageSize}}&category={{goodsCategory}}",
               "host": [
                 "{{baseUrl}}"
               ],
@@ -642,8 +642,8 @@
                   "description": "每頁筆數，1–100"
                 },
                 {
-                  "key": "type",
-                  "value": "{{goodsType}}",
+                  "key": "category",
+                  "value": "{{goodsCategory}}",
                   "description": "分類 ID；0 表示全部"
                 }
               ]
@@ -707,7 +707,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"精品咖啡豆\",\n    \"link\": \"/store/1\",\n    \"img\": \"img/storeGoods/coffeeA\",\n    \"price\": 300,\n    \"onSale\": 280,\n    \"type\": 1,\n    \"tag\": [\n      1,\n      2\n    ],\n    \"detail\": {\n      \"imgs\": [\n        \"img/storeGoods/coffeeA\"\n      ],\n      \"features\": {\n        \"flavor\": \"花香、柑橘\",\n        \"flavorDetail\": \"明亮花香\",\n        \"roast\": \"淺焙\",\n        \"acidity\": \"4分\"\n      },\n      \"info\": [\n        \"內容成分：100% 咖啡豆\",\n        \"商品規格：0.5磅 / 包\"\n      ]\n    }\n  }\n}"
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"精品咖啡豆\",\n    \"link\": \"/store/1\",\n    \"cover\": \"img/storeGoods/coffeeA\",\n    \"price\": 300,\n    \"onSale\": 280,\n    \"category\": 1,\n    \"tag\": [\n      1,\n      2\n    ],\n    \"detail\": {\n      \"imgs\": [\n        \"img/storeGoods/coffeeA\"\n      ],\n      \"features\": {\n        \"flavor\": \"花香、柑橘\",\n        \"flavorDetail\": \"明亮花香\",\n        \"roast\": \"淺焙\",\n        \"acidity\": \"4分\"\n      },\n      \"info\": [\n        \"內容成分：100% 咖啡豆\",\n        \"商品規格：0.5磅 / 包\"\n      ]\n    }\n  }\n}"
             },
             {
               "name": "400 商品 ID 錯誤",
@@ -808,7 +808,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"衣索比亞精品咖啡豆\",\n  \"link\": \"/store/13\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"otherImgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": 1,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
+              "raw": "{\n  \"name\": \"衣索比亞精品咖啡豆\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"stock\": 20,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"imgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": true,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -826,7 +826,7 @@
                 "goods"
               ]
             },
-            "description": "需要 staff JWT。成功後自動將新增 ID 保存到 goodsId。"
+            "description": "需要 staff JWT。status 為必填布林值（true 上架、false 下架）。成功後自動將新增 ID 保存到 goodsId。"
           },
           "response": [
             {
@@ -842,7 +842,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"title\": \"衣索比亞精品咖啡豆\",\n  \"link\": \"/store/13\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"otherImgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": 1,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
+                  "raw": "{\n  \"name\": \"衣索比亞精品咖啡豆\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"stock\": 20,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"imgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": true,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -860,7 +860,7 @@
                     "goods"
                   ]
                 },
-                "description": "需要 staff JWT。成功後自動將新增 ID 保存到 goodsId。"
+                "description": "需要 staff JWT。status 為必填布林值（true 上架、false 下架）。成功後自動將新增 ID 保存到 goodsId。"
               },
               "status": "Created",
               "code": 201,
@@ -872,7 +872,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"status\": \"success\",\n  \"code\": \"1\",\n  \"data\": {\n    \"id\": 13\n  }\n}"
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": 13\n  }\n}"
             },
             {
               "name": "400 資料驗證失敗",
@@ -887,7 +887,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"title\": \"衣索比亞精品咖啡豆\",\n  \"link\": \"/store/13\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"otherImgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": 1,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
+                  "raw": "{\n  \"name\": \"衣索比亞精品咖啡豆\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"stock\": 20,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"imgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": true,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -905,7 +905,7 @@
                     "goods"
                   ]
                 },
-                "description": "需要 staff JWT。成功後自動將新增 ID 保存到 goodsId。"
+                "description": "需要 staff JWT。status 為必填布林值（true 上架、false 下架）。成功後自動將新增 ID 保存到 goodsId。"
               },
               "status": "Bad Request",
               "code": 400,
@@ -917,10 +917,10 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Invalid goods data\",\n  \"details\": [\n    {\n      \"field\": \"otherImgs\",\n      \"message\": \"Exactly four valid image paths are required\"\n    }\n  ]\n}"
+              "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Invalid goods data\",\n  \"details\": [\n    {\n      \"field\": \"imgs\",\n      \"message\": \"Exactly four valid image paths are required\"\n    }\n  ]\n}"
             },
             {
-              "name": "401 未提供 Token",
+              "name": "401 身分驗證失敗",
               "originalRequest": {
                 "method": "POST",
                 "header": [
@@ -932,7 +932,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"title\": \"衣索比亞精品咖啡豆\",\n  \"link\": \"/store/13\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"otherImgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": 1,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
+                  "raw": "{\n  \"name\": \"衣索比亞精品咖啡豆\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"stock\": 20,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"imgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": true,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -950,7 +950,7 @@
                     "goods"
                   ]
                 },
-                "description": "需要 staff JWT。成功後自動將新增 ID 保存到 goodsId。"
+                "description": "需要 staff JWT。status 為必填布林值（true 上架、false 下架）。成功後自動將新增 ID 保存到 goodsId。"
               },
               "status": "Unauthorized",
               "code": 401,
@@ -965,51 +965,6 @@
               "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Authentication required\"\n}"
             },
             {
-              "name": "401 Token 無效或過期",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "type": "text"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"title\": \"衣索比亞精品咖啡豆\",\n  \"link\": \"/store/13\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"otherImgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": 1,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/goods",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "goods"
-                  ]
-                },
-                "description": "需要 staff JWT。成功後自動將新增 ID 保存到 goodsId。"
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Invalid or expired token\"\n}"
-            },
-            {
               "name": "403 非 Staff 帳號",
               "originalRequest": {
                 "method": "POST",
@@ -1022,7 +977,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"title\": \"衣索比亞精品咖啡豆\",\n  \"link\": \"/store/13\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"otherImgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": 1,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
+                  "raw": "{\n  \"name\": \"衣索比亞精品咖啡豆\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"stock\": 20,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"imgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": true,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1040,7 +995,7 @@
                     "goods"
                   ]
                 },
-                "description": "需要 staff JWT。成功後自動將新增 ID 保存到 goodsId。"
+                "description": "需要 staff JWT。status 為必填布林值（true 上架、false 下架）。成功後自動將新增 ID 保存到 goodsId。"
               },
               "status": "Forbidden",
               "code": 403,
@@ -1069,7 +1024,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"更新後的精品咖啡豆\",\n  \"link\": \"/store/{{goodsId}}\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"otherImgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": 1,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
+              "raw": "{\n  \"name\": \"更新後的精品咖啡豆\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"imgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": true,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1088,7 +1043,7 @@
                 "{{goodsId}}"
               ]
             },
-            "description": "需要 staff JWT。請傳入完整商品資料；可將 status 設為 0 進行下架。"
+            "description": "需要 staff JWT。請傳入完整商品資料，status 為必填布林值（true 上架、false 下架）。"
           },
           "response": [
             {
@@ -1104,7 +1059,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"title\": \"更新後的精品咖啡豆\",\n  \"link\": \"/store/{{goodsId}}\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"otherImgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": 1,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
+                  "raw": "{\n  \"name\": \"更新後的精品咖啡豆\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"imgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": true,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1123,7 +1078,7 @@
                     "{{goodsId}}"
                   ]
                 },
-                "description": "需要 staff JWT。請傳入完整商品資料；可將 status 設為 0 進行下架。"
+                "description": "需要 staff JWT。請傳入完整商品資料，status 為必填布林值（true 上架、false 下架）。"
               },
               "status": "OK",
               "code": 200,
@@ -1135,7 +1090,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"status\": \"success\",\n  \"code\": \"1\",\n  \"data\": {\n    \"id\": 1\n  }\n}"
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": 1\n  }\n}"
             },
             {
               "name": "400 資料驗證失敗",
@@ -1150,7 +1105,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"title\": \"更新後的精品咖啡豆\",\n  \"link\": \"/store/{{goodsId}}\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"otherImgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": 1,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
+                  "raw": "{\n  \"name\": \"更新後的精品咖啡豆\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"imgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": true,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1169,7 +1124,7 @@
                     "{{goodsId}}"
                   ]
                 },
-                "description": "需要 staff JWT。請傳入完整商品資料；可將 status 設為 0 進行下架。"
+                "description": "需要 staff JWT。請傳入完整商品資料，status 為必填布林值（true 上架、false 下架）。"
               },
               "status": "Bad Request",
               "code": 400,
@@ -1184,7 +1139,7 @@
               "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Invalid goods data\"\n}"
             },
             {
-              "name": "401 未提供 Token",
+              "name": "401 身分驗證失敗",
               "originalRequest": {
                 "method": "PATCH",
                 "header": [
@@ -1196,7 +1151,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"title\": \"更新後的精品咖啡豆\",\n  \"link\": \"/store/{{goodsId}}\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"otherImgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": 1,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
+                  "raw": "{\n  \"name\": \"更新後的精品咖啡豆\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"imgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": true,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1215,7 +1170,7 @@
                     "{{goodsId}}"
                   ]
                 },
-                "description": "需要 staff JWT。請傳入完整商品資料；可將 status 設為 0 進行下架。"
+                "description": "需要 staff JWT。請傳入完整商品資料，status 為必填布林值（true 上架、false 下架）。"
               },
               "status": "Unauthorized",
               "code": 401,
@@ -1230,52 +1185,6 @@
               "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Authentication required\"\n}"
             },
             {
-              "name": "401 Token 無效或過期",
-              "originalRequest": {
-                "method": "PATCH",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "type": "text"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"title\": \"更新後的精品咖啡豆\",\n  \"link\": \"/store/{{goodsId}}\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"otherImgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": 1,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/goods/{{goodsId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "goods",
-                    "{{goodsId}}"
-                  ]
-                },
-                "description": "需要 staff JWT。請傳入完整商品資料；可將 status 設為 0 進行下架。"
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Invalid or expired token\"\n}"
-            },
-            {
               "name": "403 非 Staff 帳號",
               "originalRequest": {
                 "method": "PATCH",
@@ -1288,7 +1197,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"title\": \"更新後的精品咖啡豆\",\n  \"link\": \"/store/{{goodsId}}\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"otherImgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": 1,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
+                  "raw": "{\n  \"name\": \"更新後的精品咖啡豆\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"imgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": true,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1307,7 +1216,7 @@
                     "{{goodsId}}"
                   ]
                 },
-                "description": "需要 staff JWT。請傳入完整商品資料；可將 status 設為 0 進行下架。"
+                "description": "需要 staff JWT。請傳入完整商品資料，status 為必填布林值（true 上架、false 下架）。"
               },
               "status": "Forbidden",
               "code": 403,
@@ -1334,7 +1243,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"title\": \"更新後的精品咖啡豆\",\n  \"link\": \"/store/{{goodsId}}\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"otherImgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": 1,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
+                  "raw": "{\n  \"name\": \"更新後的精品咖啡豆\",\n  \"price\": 300,\n  \"onSale\": 280,\n  \"category\": 1,\n  \"tag\": [\n    1,\n    2\n  ],\n  \"cover\": \"/storeGoods/coffeeA.jpg\",\n  \"imgs\": [\n    \"/storeGoods/coffeeB.jpg\",\n    \"/storeGoods/coffeeC.jpg\",\n    \"/storeGoods/coffeeD.jpg\",\n    \"/storeGoods/coffeeE.jpg\"\n  ],\n  \"status\": true,\n  \"flavor\": \"花香、柑橘\",\n  \"flavorDetail\": \"明亮花香與柑橘甜感\",\n  \"roast\": \"淺焙\",\n  \"acidity\": 4,\n  \"info\": \"內容成分：100% 咖啡豆\\n商品規格：0.5磅 / 包\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1353,7 +1262,7 @@
                     "{{goodsId}}"
                   ]
                 },
-                "description": "需要 staff JWT。請傳入完整商品資料；可將 status 設為 0 進行下架。"
+                "description": "需要 staff JWT。請傳入完整商品資料，status 為必填布林值（true 上架、false 下架）。"
               },
               "status": "Not Found",
               "code": 404,
@@ -1386,11 +1295,11 @@
                 "{{goodsId}}"
               ]
             },
-            "description": "商品不可實體刪除，固定回傳 409；請改用修改商品 API 將 status 設為 0 下架。"
+            "description": "實體刪除已下架且未被購物車或訂單引用的商品。成功回傳 200 與商品 ID；商品上架中請先將 status 設為 false。"
           },
           "response": [
             {
-              "name": "401 未提供 Token",
+              "name": "200 刪除成功",
               "originalRequest": {
                 "method": "DELETE",
                 "header": [],
@@ -1406,7 +1315,69 @@
                     "{{goodsId}}"
                   ]
                 },
-                "description": "商品不可實體刪除，固定回傳 409；請改用修改商品 API 將 status 設為 0 下架。"
+                "description": "實體刪除已下架且未被購物車或訂單引用的商品。成功回傳 200 與商品 ID；商品上架中請先將 status 設為 false。"
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"id\": 1\n  }\n}"
+            },
+            {
+              "name": "400 商品 ID 錯誤",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/goods/{{goodsId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "goods",
+                    "{{goodsId}}"
+                  ]
+                },
+                "description": "實體刪除已下架且未被購物車或訂單引用的商品。成功回傳 200 與商品 ID；商品上架中請先將 status 設為 false。"
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Goods id must be a positive integer\"\n}"
+            },
+            {
+              "name": "401 身分驗證失敗",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/goods/{{goodsId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "goods",
+                    "{{goodsId}}"
+                  ]
+                },
+                "description": "實體刪除已下架且未被購物車或訂單引用的商品。成功回傳 200 與商品 ID；商品上架中請先將 status 設為 false。"
               },
               "status": "Unauthorized",
               "code": 401,
@@ -1419,37 +1390,6 @@
               ],
               "cookie": [],
               "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Authentication required\"\n}"
-            },
-            {
-              "name": "401 Token 無效或過期",
-              "originalRequest": {
-                "method": "DELETE",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/goods/{{goodsId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "goods",
-                    "{{goodsId}}"
-                  ]
-                },
-                "description": "商品不可實體刪除，固定回傳 409；請改用修改商品 API 將 status 設為 0 下架。"
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Invalid or expired token\"\n}"
             },
             {
               "name": "403 非 Staff 帳號",
@@ -1468,7 +1408,7 @@
                     "{{goodsId}}"
                   ]
                 },
-                "description": "商品不可實體刪除，固定回傳 409；請改用修改商品 API 將 status 設為 0 下架。"
+                "description": "實體刪除已下架且未被購物車或訂單引用的商品。成功回傳 200 與商品 ID；商品上架中請先將 status 設為 false。"
               },
               "status": "Forbidden",
               "code": 403,
@@ -1499,7 +1439,7 @@
                     "{{goodsId}}"
                   ]
                 },
-                "description": "商品不可實體刪除，固定回傳 409；請改用修改商品 API 將 status 設為 0 下架。"
+                "description": "實體刪除已下架且未被購物車或訂單引用的商品。成功回傳 200 與商品 ID；商品上架中請先將 status 設為 false。"
               },
               "status": "Not Found",
               "code": 404,
@@ -1514,7 +1454,7 @@
               "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Goods not found\"\n}"
             },
             {
-              "name": "409 不允許刪除",
+              "name": "409 商品仍在上架或仍被購物車或訂單引用",
               "originalRequest": {
                 "method": "DELETE",
                 "header": [],
@@ -1530,7 +1470,7 @@
                     "{{goodsId}}"
                   ]
                 },
-                "description": "商品不可實體刪除，固定回傳 409；請改用修改商品 API 將 status 設為 0 下架。"
+                "description": "實體刪除已下架且未被購物車或訂單引用的商品。成功回傳 200 與商品 ID；商品上架中請先將 status 設為 false。"
               },
               "status": "Conflict",
               "code": 409,
@@ -1542,7 +1482,7 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Goods cannot be deleted; set status to disabled instead\"\n}"
+              "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Goods cannot be deleted while published or referenced by a cart or order\"\n}"
             }
           ]
         }
@@ -1608,10 +1548,10 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": 1,\n        \"name\": \"精品咖啡豆\",\n        \"link\": \"/store/1\",\n        \"img\": \"img/storeGoods/coffeeA\",\n        \"price\": 300,\n        \"onSale\": 280,\n        \"type\": 1,\n        \"tag\": [\n          1,\n          2\n        ],\n        \"count\": 2,\n        \"checked\": true\n      }\n    ]\n  }\n}"
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": 1,\n        \"name\": \"精品咖啡豆\",\n        \"link\": \"/store/1\",\n        \"cover\": \"img/storeGoods/coffeeA\",\n        \"price\": 300,\n        \"onSale\": 280,\n        \"category\": 1,\n        \"tag\": [\n          1,\n          2\n        ],\n        \"count\": 2,\n        \"checked\": true\n      }\n    ]\n  }\n}"
             },
             {
-              "name": "401 未提供 Token",
+              "name": "401 身分驗證失敗",
               "originalRequest": {
                 "method": "GET",
                 "header": [],
@@ -1639,36 +1579,6 @@
               ],
               "cookie": [],
               "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Authentication required\"\n}"
-            },
-            {
-              "name": "401 Token 無效或過期",
-              "originalRequest": {
-                "method": "GET",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/cart",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "cart"
-                  ]
-                },
-                "description": "取得目前登入會員的購物車。"
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Invalid or expired token\"\n}"
             },
             {
               "name": "403 非 Customer 帳號",
@@ -1830,7 +1740,7 @@
               "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Goods id must be a positive integer\"\n}"
             },
             {
-              "name": "401 未提供 Token",
+              "name": "401 身分驗證失敗",
               "originalRequest": {
                 "method": "POST",
                 "header": [
@@ -1874,52 +1784,6 @@
               ],
               "cookie": [],
               "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Authentication required\"\n}"
-            },
-            {
-              "name": "401 Token 無效或過期",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "type": "text"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"goodsId\": \"{{goodsId}}\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/cart/items",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "cart",
-                    "items"
-                  ]
-                },
-                "description": "加入商品；重複加入時數量加 1，最大 999。"
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Invalid or expired token\"\n}"
             },
             {
               "name": "403 非 Customer 帳號",
@@ -2012,6 +1876,14 @@
               ],
               "cookie": [],
               "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Goods not found or unavailable\"\n}"
+            },
+            {
+              "name": "409 庫存不足",
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Insufficient stock\",\n  \"details\": [\n    {\n      \"goodsId\": 1,\n      \"requested\": 3,\n      \"available\": 2\n    }\n  ]\n}"
             }
           ]
         },
@@ -2146,7 +2018,7 @@
               "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Cart item count must be an integer between 1 and 999\"\n}"
             },
             {
-              "name": "401 未提供 Token",
+              "name": "401 身分驗證失敗",
               "originalRequest": {
                 "method": "PATCH",
                 "header": [
@@ -2191,53 +2063,6 @@
               ],
               "cookie": [],
               "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Authentication required\"\n}"
-            },
-            {
-              "name": "401 Token 無效或過期",
-              "originalRequest": {
-                "method": "PATCH",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "type": "text"
-                  }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"count\": 3\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                },
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/cart/items/{{goodsId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "cart",
-                    "items",
-                    "{{goodsId}}"
-                  ]
-                },
-                "description": "將指定商品數量設定為 1–999。"
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Invalid or expired token\"\n}"
             },
             {
               "name": "403 非 Customer 帳號",
@@ -2331,7 +2156,15 @@
                 }
               ],
               "cookie": [],
-              "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Cart item not found\"\n}"
+              "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Cart item not found or unavailable\"\n}"
+            },
+            {
+              "name": "409 庫存不足",
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Insufficient stock\",\n  \"details\": [\n    {\n      \"goodsId\": 1,\n      \"requested\": 3,\n      \"available\": 2\n    }\n  ]\n}"
             }
           ]
         },
@@ -2389,7 +2222,7 @@
               "body": ""
             },
             {
-              "name": "401 未提供 Token",
+              "name": "401 身分驗證失敗",
               "originalRequest": {
                 "method": "DELETE",
                 "header": [],
@@ -2419,38 +2252,6 @@
               ],
               "cookie": [],
               "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Authentication required\"\n}"
-            },
-            {
-              "name": "401 Token 無效或過期",
-              "originalRequest": {
-                "method": "DELETE",
-                "header": [],
-                "url": {
-                  "raw": "{{baseUrl}}/api/v1/cart/items/{{goodsId}}",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "cart",
-                    "items",
-                    "{{goodsId}}"
-                  ]
-                },
-                "description": "從目前會員購物車移除指定商品。"
-              },
-              "status": "Unauthorized",
-              "code": 401,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json; charset=utf-8"
-                }
-              ],
-              "cookie": [],
-              "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Invalid or expired token\"\n}"
             },
             {
               "name": "403 非 Customer 帳號",
@@ -2529,6 +2330,40 @@
           }
         ]
       }
+    },
+    {
+      "name": "訂單與庫存",
+      "item": [
+        {
+          "name": "建立訂單",
+          "request": {
+            "method": "POST",
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{customerToken}}", "type": "string" }] },
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"goodsIds\": [{{goodsId}}]\n}" },
+            "url": "{{baseUrl}}/api/v1/orders",
+            "description": "先將商品加入購物車。成功回傳 201 並扣庫存。品項不存在或商品已下架回傳 404。庫存不足回傳 409，details 列出所有庫存不足的商品。"
+          },
+          "response": [
+            {
+              "name": "404 購物車品項不存在或商品已下架",
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Cart item not found or unavailable\",\n  \"details\": [\n    {\n      \"goodsId\": 1,\n      \"requested\": 2,\n      \"available\": 0\n    },\n    {\n      \"goodsId\": 5,\n      \"requested\": null,\n      \"available\": 0\n    }\n  ]\n}"
+            },
+            {
+              "name": "409 庫存不足",
+              "status": "Conflict",
+              "code": 409,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"status\": \"failed\",\n  \"message\": \"Insufficient stock\",\n  \"details\": [\n    {\n      \"goodsId\": 1,\n      \"requested\": 2,\n      \"available\": 1\n    },\n    {\n      \"goodsId\": 5,\n      \"requested\": 3,\n      \"available\": 2\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
     }
   ],
   "variable": [
@@ -2573,7 +2408,7 @@
       "value": "8"
     },
     {
-      "key": "goodsType",
+      "key": "goodsCategory",
       "value": "0"
     },
     {

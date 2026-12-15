@@ -24,14 +24,23 @@ const withServer = async (cartService, callback) => {
 const tokenFor = (accountType) => jwt.sign({ sub: 'customer-id', accountType }, config.secret.jwtSecret, { expiresIn: '1h' })
 
 test('cart APIs require a customer JWT', async () => {
-  const cartService = { getCart: async () => assert.fail('unauthorized request must not reach service') }
+  const reject = async () => assert.fail('unauthorized request must not reach service')
+  const cartService = { getCart: reject, addItem: reject, updateItem: reject, removeItem: reject }
   await withServer(cartService, async (baseUrl) => {
-    const missing = await fetch(`${baseUrl}/api/v1/cart`)
-    const staff = await fetch(`${baseUrl}/api/v1/cart`, {
-      headers: { authorization: `Bearer ${tokenFor('staff')}` }
-    })
-    assert.equal(missing.status, 401)
-    assert.equal(staff.status, 403)
+    const expired = jwt.sign({ sub: 'customer-id', accountType: 'customer' }, config.secret.jwtSecret, { expiresIn: -1 })
+    for (const [method, path] of [
+      ['GET', ''], ['POST', '/items'], ['PATCH', '/items/2'], ['DELETE', '/items/2']
+    ]) {
+      const url = `${baseUrl}/api/v1/cart${path}`
+      for (const authorization of [undefined, 'Basic invalid', 'Bearer invalid', `Bearer ${expired}`]) {
+        const headers = authorization ? { authorization } : {}
+        const response = await fetch(url, { method, headers })
+        assert.equal(response.status, 401)
+        assert.deepEqual(await response.json(), { status: 'failed', message: 'Authentication required' })
+      }
+      const staff = await fetch(url, { method, headers: { authorization: `Bearer ${tokenFor('staff')}` } })
+      assert.equal(staff.status, 403)
+    }
   })
 })
 

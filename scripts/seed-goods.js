@@ -8,15 +8,14 @@ const toImagePath = (path) => `/${path.replace(/^img\//, '')}.jpg`
 const toSeedGoods = (goods) => goods.map((item) => ({
   id: item.id,
   name: item.name,
-  link: `https://suanriz.github.io/rizi/store/${item.id}`,
   price: item.price,
   sale: item.onSale ?? item.price,
   stock: DEFAULT_STOCK,
   status: true,
   categoryId: item.type,
   tagIds: item.tag.map((tagId) => tagId + 1),
-  cover: toImagePath(item.img),
-  images: [...new Set(item.detail.imgs.map(toImagePath))],
+  cover: toImagePath(item.cover),
+  imgs: [...new Set(item.detail.imgs.map(toImagePath))].filter((path) => path !== toImagePath(item.cover)),
   info: {
     flavor: item.detail.features.flavor,
     flavorDetail: item.detail.features.flavorDetail,
@@ -53,12 +52,11 @@ const seedGoods = async (dataSource, updatedById = null) => {
 
       await manager.query(`
         INSERT INTO goods
-          (id, updated_by, name, link, price, sale, stock, status, created_at, updated_at)
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $9)
+          (id, updated_by, name, price, sale, stock, status, created_at, updated_at)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $8)
         ON CONFLICT (id) DO UPDATE SET
           updated_by = EXCLUDED.updated_by,
           name = EXCLUDED.name,
-          link = EXCLUDED.link,
           price = EXCLUDED.price,
           sale = EXCLUDED.sale,
           stock = EXCLUDED.stock,
@@ -68,7 +66,6 @@ const seedGoods = async (dataSource, updatedById = null) => {
         item.id,
         updatedById,
         item.name,
-        item.link,
         item.price,
         item.sale,
         item.stock,
@@ -93,7 +90,7 @@ const seedGoods = async (dataSource, updatedById = null) => {
       }
 
       await imageMapRepository.delete({ goodsId: item.id })
-      for (const path of item.images) {
+      for (const path of [item.cover, ...item.imgs]) {
         let image = await imageRepository.findOneBy({ path })
         if (!image) {
           image = await imageRepository.save({ path })

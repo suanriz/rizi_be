@@ -1,5 +1,3 @@
-const bcrypt = require('bcrypt')
-const config = require('../config/index')
 const { dataSource } = require('../db/data-source')
 const { seedGoods } = require('./seed-goods')
 
@@ -62,34 +60,7 @@ const runSeed = async () => {
     }
     console.warn('✅ 最新消息分類 (news_categories) 寫入完成')
 
-    const userRepo = dataSource.getRepository('User')
-    const { email: adminEmail, password: adminPassword } = config.admin
-
-    if (!adminEmail || !adminPassword) {
-      console.warn('⚠️ 未在 .env 設定 ADMIN_EMAIL 或 ADMIN_PASSWORD，跳過建立預設管理員')
-    } else {
-      const adminExists = await userRepo.findOneBy({ email: adminEmail })
-      if (!adminExists) {
-        const superAdminRole = await roleRepo.findOneBy({ label: '最高管理者' })
-        const hashedPassword = await bcrypt.hash(adminPassword, 10)
-
-        await userRepo.save({
-          accountType: 'staff',
-          email: adminEmail,
-          name: 'Mori',
-          password: hashedPassword,
-          status: true,
-          roleId: superAdminRole.id,
-          remark: '系統預設最高管理者'
-        })
-        console.warn(`✅ 預設管理員建立完成 (帳號: ${adminEmail})`)
-      }
-    }
-
-    const seedUpdater = adminEmail
-      ? await userRepo.findOneBy({ email: adminEmail })
-      : null
-    const goodsCount = await seedGoods(dataSource, seedUpdater?.id)
+    const goodsCount = await seedGoods(dataSource, null)
     console.warn(`✅ 商品與商品關聯資料寫入完成 (${goodsCount} 筆)`)
 
     console.warn('🎉 所有 Seed Data 寫入完畢！')
