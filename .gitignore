@@ -1,5 +1,12 @@
 node_modules/
 dist/
 .env
+.env.default
+.env.render
 coverage/
 *.log
+.pnpm-store/
+
+rizi/
+rizi-admin/
+rizi DB_*.json

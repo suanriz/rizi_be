@@ -24,6 +24,7 @@ const { createOrderRouter } = require('./routes/order')
 const { createOrderController } = require('./controllers/order')
 const { createOrderService } = require('./services/order')
 const { orderRepository } = require('./repositories/order')
+const { mountSwagger } = require('./config/swagger')
 
 const createApp = (dependencies = {}) => {
   const app = express()
@@ -55,6 +56,7 @@ const createApp = (dependencies = {}) => {
   })
 
   app.disable('x-powered-by')
+  mountSwagger(app)
   app.use(helmet())
   app.use(cors({ origin: config.web.corsOrigins }))
   app.use(express.json({ limit: '10kb' }))

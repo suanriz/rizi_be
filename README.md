@@ -67,4 +67,4 @@ GET http://localhost:5050/api/health
 
 ## API 測試
 
-Postman Collection 位於 [`docs/Rizi Backend API.postman_collection.json`](docs/Rizi%20Backend%20API.postman_collection.json)，匯入 Postman 後即可測試現有 API。登入成功後，Collection 會自動保存會員或管理員的 JWT，供後續授權請求使用。
+Swagger UI 位於 [https://rizi-be.onrender.com/api-docs](https://rizi-be.onrender.com/api-docs)。

@@ -1,0 +1,2313 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Rizi Backend API",
+    "version": "1.0.0",
+    "description": "由 Rizi Backend API Postman Collection 轉換，並供 Render Swagger UI 使用。"
+  },
+  "servers": [
+    {
+      "url": "https://rizi-be.onrender.com",
+      "description": "Render"
+    },
+    {
+      "url": "http://localhost:5050",
+      "description": "Local"
+    }
+  ],
+  "tags": [
+    {
+      "name": "身分驗證"
+    },
+    {
+      "name": "前台商品（免登入）"
+    },
+    {
+      "name": "後台商品（Staff Token）"
+    },
+    {
+      "name": "會員購物車（Customer Token）"
+    },
+    {
+      "name": "訂單與庫存"
+    },
+    {
+      "name": "系統"
+    }
+  ],
+  "paths": {
+    "/api/v1/register": {
+      "post": {
+        "tags": [
+          "身分驗證"
+        ],
+        "summary": "會員註冊",
+        "description": "建立 customer 帳號並發行 JWT。Email 會在送出前自動產生，方便重複測試。",
+        "operationId": "post__api_v1_register",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "example": "gggg@com.rw"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "223dsadda"
+                  },
+                  "name": {
+                    "type": "string",
+                    "example": "測試會員"
+                  }
+                }
+              },
+              "example": {
+                "email": "gggg@com.rw",
+                "password": "223dsadda",
+                "name": "測試會員"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "201 註冊成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "user": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "example": "53bc6c9f-c2a6-4820-b6f0-646b776ccc11"
+                            },
+                            "email": {
+                              "type": "string",
+                              "example": "customer@example.com"
+                            },
+                            "name": {
+                              "type": "string",
+                              "example": "測試會員"
+                            },
+                            "accountType": {
+                              "type": "string",
+                              "example": "customer"
+                            }
+                          }
+                        },
+                        "token": {
+                          "type": "string",
+                          "example": "eyJhbGciOiJIUzI1NiJ9.example"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "user": {
+                      "id": "53bc6c9f-c2a6-4820-b6f0-646b776ccc11",
+                      "email": "customer@example.com",
+                      "name": "測試會員",
+                      "accountType": "customer"
+                    },
+                    "token": "eyJhbGciOiJIUzI1NiJ9.example"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400 資料驗證失敗",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Invalid registration data"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "field": {
+                            "type": "string",
+                            "example": "password"
+                          },
+                          "message": {
+                            "type": "string",
+                            "example": "Password must be between 8 and 72 characters"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Invalid registration data",
+                  "details": [
+                    {
+                      "field": "password",
+                      "message": "Password must be between 8 and 72 characters"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "409 Email 已註冊",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Email is already registered"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Email is already registered"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/login": {
+      "post": {
+        "tags": [
+          "身分驗證"
+        ],
+        "summary": "前台會員登入",
+        "description": "僅允許 accountType=customer 登入；成功後自動保存 customerToken。",
+        "operationId": "post__api_v1_login",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "example": "gggg@com.rw"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "223dsadda"
+                  }
+                }
+              },
+              "example": {
+                "email": "gggg@com.rw",
+                "password": "223dsadda"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "200 登入成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "user": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "example": "53bc6c9f-c2a6-4820-b6f0-646b776ccc11"
+                            },
+                            "email": {
+                              "type": "string",
+                              "example": "customer@example.com"
+                            },
+                            "name": {
+                              "type": "string",
+                              "example": "測試會員"
+                            },
+                            "accountType": {
+                              "type": "string",
+                              "example": "customer"
+                            },
+                            "lastLoginAt": {
+                              "type": "string",
+                              "example": "2026-11-16T08:00:00.000Z"
+                            }
+                          }
+                        },
+                        "token": {
+                          "type": "string",
+                          "example": "eyJhbGciOiJIUzI1NiJ9.example"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "user": {
+                      "id": "53bc6c9f-c2a6-4820-b6f0-646b776ccc11",
+                      "email": "customer@example.com",
+                      "name": "測試會員",
+                      "accountType": "customer",
+                      "lastLoginAt": "2026-11-16T08:00:00.000Z"
+                    },
+                    "token": "eyJhbGciOiJIUzI1NiJ9.example"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400 資料驗證失敗",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Invalid login data"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Invalid login data"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401 帳號或密碼錯誤",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Invalid email or password"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Invalid email or password"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/staff/login": {
+      "post": {
+        "tags": [
+          "身分驗證"
+        ],
+        "summary": "後台人員登入",
+        "description": "僅允許 accountType=staff 登入；成功後自動保存 staffToken。",
+        "operationId": "post__api_v1_staff_login",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "example": "adminn@rizi.com"
+                  },
+                  "password": {
+                    "type": "string",
+                    "example": "coMrIziCom21"
+                  }
+                }
+              },
+              "example": {
+                "email": "adminn@rizi.com",
+                "password": "coMrIziCom21"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "200 登入成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "user": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "example": "945c946f-8efb-46c0-8c84-64b6a701cd67"
+                            },
+                            "email": {
+                              "type": "string",
+                              "example": "staff@example.com"
+                            },
+                            "name": {
+                              "type": "string",
+                              "example": "後台人員"
+                            },
+                            "accountType": {
+                              "type": "string",
+                              "example": "staff"
+                            },
+                            "lastLoginAt": {
+                              "type": "string",
+                              "example": "2026-11-16T08:00:00.000Z"
+                            }
+                          }
+                        },
+                        "token": {
+                          "type": "string",
+                          "example": "eyJhbGciOiJIUzI1NiJ9.example"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "user": {
+                      "id": "945c946f-8efb-46c0-8c84-64b6a701cd67",
+                      "email": "staff@example.com",
+                      "name": "後台人員",
+                      "accountType": "staff",
+                      "lastLoginAt": "2026-11-16T08:00:00.000Z"
+                    },
+                    "token": "eyJhbGciOiJIUzI1NiJ9.example"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400 資料驗證失敗",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Invalid login data"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Invalid login data"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401 帳號或密碼錯誤",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Invalid email or password"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Invalid email or password"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/goods": {
+      "get": {
+        "tags": [
+          "前台商品（免登入）"
+        ],
+        "summary": "取得商品清單",
+        "description": "只回傳商店清單頁需要的欄位，且僅包含上架商品。",
+        "operationId": "get__api_v1_goods",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "頁碼，最小 1",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 1
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "description": "每頁筆數，1–100",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 8
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "分類 ID；0 表示全部",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 0
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "後台商品（Staff Token）"
+        ],
+        "summary": "新增商品",
+        "description": "需要 staff JWT。status 為必填布林值（true 上架、false 下架）。成功後自動將新增 ID 保存到 goodsId。",
+        "operationId": "post__api_v1_goods",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "example": "衣索比亞精品咖啡豆"
+                  },
+                  "price": {
+                    "type": "integer",
+                    "example": 300
+                  },
+                  "onSale": {
+                    "type": "integer",
+                    "example": 280
+                  },
+                  "stock": {
+                    "type": "integer",
+                    "example": 20
+                  },
+                  "category": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "tag": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "example": 1
+                    }
+                  },
+                  "cover": {
+                    "type": "string",
+                    "example": "/storeGoods/coffeeA.jpg"
+                  },
+                  "imgs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "example": "/storeGoods/coffeeB.jpg"
+                    }
+                  },
+                  "status": {
+                    "type": "boolean",
+                    "example": true
+                  },
+                  "flavor": {
+                    "type": "string",
+                    "example": "花香、柑橘"
+                  },
+                  "flavorDetail": {
+                    "type": "string",
+                    "example": "明亮花香與柑橘甜感"
+                  },
+                  "roast": {
+                    "type": "string",
+                    "example": "淺焙"
+                  },
+                  "acidity": {
+                    "type": "integer",
+                    "example": 4
+                  },
+                  "info": {
+                    "type": "string",
+                    "example": "內容成分：100% 咖啡豆\n商品規格：0.5磅 / 包"
+                  }
+                }
+              },
+              "example": {
+                "name": "衣索比亞精品咖啡豆",
+                "price": 300,
+                "onSale": 280,
+                "stock": 20,
+                "category": 1,
+                "tag": [
+                  1,
+                  2
+                ],
+                "cover": "/storeGoods/coffeeA.jpg",
+                "imgs": [
+                  "/storeGoods/coffeeB.jpg",
+                  "/storeGoods/coffeeC.jpg",
+                  "/storeGoods/coffeeD.jpg",
+                  "/storeGoods/coffeeE.jpg"
+                ],
+                "status": true,
+                "flavor": "花香、柑橘",
+                "flavorDetail": "明亮花香與柑橘甜感",
+                "roast": "淺焙",
+                "acidity": 4,
+                "info": "內容成分：100% 咖啡豆\n商品規格：0.5磅 / 包"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "201 新增成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "example": 13
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "id": 13
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400 資料驗證失敗",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Invalid goods data"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "field": {
+                            "type": "string",
+                            "example": "imgs"
+                          },
+                          "message": {
+                            "type": "string",
+                            "example": "Exactly four valid image paths are required"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Invalid goods data",
+                  "details": [
+                    {
+                      "field": "imgs",
+                      "message": "Exactly four valid image paths are required"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401 身分驗證失敗",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Authentication required"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Authentication required"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403 非 Staff 帳號",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Staff access required"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Staff access required"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/goods/{goodsId}": {
+      "get": {
+        "tags": [
+          "前台商品（免登入）"
+        ],
+        "summary": "取得商品詳細資料",
+        "description": "取得前台商品詳細頁資料。",
+        "operationId": "get__api_v1_goods_goodsId_",
+        "parameters": [
+          {
+            "name": "goodsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "example": 1
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "精品咖啡豆"
+                        },
+                        "link": {
+                          "type": "string",
+                          "example": "/store/1"
+                        },
+                        "cover": {
+                          "type": "string",
+                          "example": "img/storeGoods/coffeeA"
+                        },
+                        "price": {
+                          "type": "integer",
+                          "example": 300
+                        },
+                        "onSale": {
+                          "type": "integer",
+                          "example": 280
+                        },
+                        "category": {
+                          "type": "integer",
+                          "example": 1
+                        },
+                        "tag": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "example": 1
+                          }
+                        },
+                        "detail": {
+                          "type": "object",
+                          "properties": {
+                            "imgs": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "example": "img/storeGoods/coffeeA"
+                              }
+                            },
+                            "features": {
+                              "type": "object",
+                              "properties": {
+                                "flavor": {
+                                  "type": "string",
+                                  "example": "花香、柑橘"
+                                },
+                                "flavorDetail": {
+                                  "type": "string",
+                                  "example": "明亮花香"
+                                },
+                                "roast": {
+                                  "type": "string",
+                                  "example": "淺焙"
+                                },
+                                "acidity": {
+                                  "type": "string",
+                                  "example": "4分"
+                                }
+                              }
+                            },
+                            "info": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "example": "內容成分：100% 咖啡豆"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "id": 1,
+                    "name": "精品咖啡豆",
+                    "link": "/store/1",
+                    "cover": "img/storeGoods/coffeeA",
+                    "price": 300,
+                    "onSale": 280,
+                    "category": 1,
+                    "tag": [
+                      1,
+                      2
+                    ],
+                    "detail": {
+                      "imgs": [
+                        "img/storeGoods/coffeeA"
+                      ],
+                      "features": {
+                        "flavor": "花香、柑橘",
+                        "flavorDetail": "明亮花香",
+                        "roast": "淺焙",
+                        "acidity": "4分"
+                      },
+                      "info": [
+                        "內容成分：100% 咖啡豆",
+                        "商品規格：0.5磅 / 包"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400 商品 ID 錯誤",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Goods id must be a positive integer"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Goods id must be a positive integer"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404 商品不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Goods not found"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Goods not found"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "後台商品（Staff Token）"
+        ],
+        "summary": "修改商品",
+        "description": "需要 staff JWT。請傳入完整商品資料，status 為必填布林值（true 上架、false 下架）。",
+        "operationId": "patch__api_v1_goods_goodsId_",
+        "parameters": [
+          {
+            "name": "goodsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "example": "更新後的精品咖啡豆"
+                  },
+                  "price": {
+                    "type": "integer",
+                    "example": 300
+                  },
+                  "onSale": {
+                    "type": "integer",
+                    "example": 280
+                  },
+                  "category": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "tag": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "example": 1
+                    }
+                  },
+                  "cover": {
+                    "type": "string",
+                    "example": "/storeGoods/coffeeA.jpg"
+                  },
+                  "imgs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "example": "/storeGoods/coffeeB.jpg"
+                    }
+                  },
+                  "status": {
+                    "type": "boolean",
+                    "example": true
+                  },
+                  "flavor": {
+                    "type": "string",
+                    "example": "花香、柑橘"
+                  },
+                  "flavorDetail": {
+                    "type": "string",
+                    "example": "明亮花香與柑橘甜感"
+                  },
+                  "roast": {
+                    "type": "string",
+                    "example": "淺焙"
+                  },
+                  "acidity": {
+                    "type": "integer",
+                    "example": 4
+                  },
+                  "info": {
+                    "type": "string",
+                    "example": "內容成分：100% 咖啡豆\n商品規格：0.5磅 / 包"
+                  }
+                }
+              },
+              "example": {
+                "name": "更新後的精品咖啡豆",
+                "price": 300,
+                "onSale": 280,
+                "category": 1,
+                "tag": [
+                  1,
+                  2
+                ],
+                "cover": "/storeGoods/coffeeA.jpg",
+                "imgs": [
+                  "/storeGoods/coffeeB.jpg",
+                  "/storeGoods/coffeeC.jpg",
+                  "/storeGoods/coffeeD.jpg",
+                  "/storeGoods/coffeeE.jpg"
+                ],
+                "status": true,
+                "flavor": "花香、柑橘",
+                "flavorDetail": "明亮花香與柑橘甜感",
+                "roast": "淺焙",
+                "acidity": 4,
+                "info": "內容成分：100% 咖啡豆\n商品規格：0.5磅 / 包"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 修改成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "example": 1
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "id": 1
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400 資料驗證失敗",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Invalid goods data"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Invalid goods data"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401 身分驗證失敗",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Authentication required"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Authentication required"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403 非 Staff 帳號",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Staff access required"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Staff access required"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404 商品不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Goods not found"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Goods not found"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "後台商品（Staff Token）"
+        ],
+        "summary": "刪除商品",
+        "description": "實體刪除已下架且未被購物車或訂單引用的商品。成功回傳 200 與商品 ID；商品上架中請先將 status 設為 false。",
+        "operationId": "delete__api_v1_goods_goodsId_",
+        "parameters": [
+          {
+            "name": "goodsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "example": 1
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 刪除成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "integer",
+                          "example": 1
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "id": 1
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400 商品 ID 錯誤",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Goods id must be a positive integer"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Goods id must be a positive integer"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401 身分驗證失敗",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Authentication required"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Authentication required"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403 非 Staff 帳號",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Staff access required"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Staff access required"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404 商品不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Goods not found"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Goods not found"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "409 商品仍在上架或仍被購物車或訂單引用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Goods cannot be deleted while published or referenced by a cart or order"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Goods cannot be deleted while published or referenced by a cart or order"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cart": {
+      "get": {
+        "tags": [
+          "會員購物車（Customer Token）"
+        ],
+        "summary": "查看購物車",
+        "description": "取得目前登入會員的購物車。",
+        "operationId": "get__api_v1_cart",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "example": 1
+                              },
+                              "name": {
+                                "type": "string",
+                                "example": "精品咖啡豆"
+                              },
+                              "link": {
+                                "type": "string",
+                                "example": "/store/1"
+                              },
+                              "cover": {
+                                "type": "string",
+                                "example": "img/storeGoods/coffeeA"
+                              },
+                              "price": {
+                                "type": "integer",
+                                "example": 300
+                              },
+                              "onSale": {
+                                "type": "integer",
+                                "example": 280
+                              },
+                              "category": {
+                                "type": "integer",
+                                "example": 1
+                              },
+                              "tag": {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer",
+                                  "example": 1
+                                }
+                              },
+                              "count": {
+                                "type": "integer",
+                                "example": 2
+                              },
+                              "checked": {
+                                "type": "boolean",
+                                "example": true
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "items": [
+                      {
+                        "id": 1,
+                        "name": "精品咖啡豆",
+                        "link": "/store/1",
+                        "cover": "img/storeGoods/coffeeA",
+                        "price": 300,
+                        "onSale": 280,
+                        "category": 1,
+                        "tag": [
+                          1,
+                          2
+                        ],
+                        "count": 2,
+                        "checked": true
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401 身分驗證失敗",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Authentication required"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Authentication required"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403 非 Customer 帳號",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Customer access required"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Customer access required"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cart/items": {
+      "post": {
+        "tags": [
+          "會員購物車（Customer Token）"
+        ],
+        "summary": "加入購物車",
+        "description": "加入商品；重複加入時數量加 1，最大 999。",
+        "operationId": "post__api_v1_cart_items",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "goodsId": {
+                    "type": "string",
+                    "example": "1"
+                  }
+                }
+              },
+              "example": {
+                "goodsId": "1"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 加入成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "goodsId": {
+                          "type": "integer",
+                          "example": 1
+                        },
+                        "count": {
+                          "type": "integer",
+                          "example": 1
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "goodsId": 1,
+                    "count": 1
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400 商品 ID 錯誤",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Goods id must be a positive integer"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Goods id must be a positive integer"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401 身分驗證失敗",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Authentication required"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Authentication required"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403 非 Customer 帳號",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Customer access required"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Customer access required"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404 商品不存在或已下架",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Goods not found or unavailable"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Goods not found or unavailable"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "409 庫存不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Insufficient stock"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "goodsId": {
+                            "type": "integer",
+                            "example": 1
+                          },
+                          "requested": {
+                            "type": "integer",
+                            "example": 3
+                          },
+                          "available": {
+                            "type": "integer",
+                            "example": 2
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Insufficient stock",
+                  "details": [
+                    {
+                      "goodsId": 1,
+                      "requested": 3,
+                      "available": 2
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cart/items/{goodsId}": {
+      "patch": {
+        "tags": [
+          "會員購物車（Customer Token）"
+        ],
+        "summary": "調整購物車數量",
+        "description": "將指定商品數量設定為 1–999。",
+        "operationId": "patch__api_v1_cart_items_goodsId_",
+        "parameters": [
+          {
+            "name": "goodsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "example": 1
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "count": {
+                    "type": "integer",
+                    "example": 3
+                  }
+                }
+              },
+              "example": {
+                "count": 3
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200 修改成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "goodsId": {
+                          "type": "integer",
+                          "example": 1
+                        },
+                        "count": {
+                          "type": "integer",
+                          "example": 3
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "status": "success",
+                  "data": {
+                    "goodsId": 1,
+                    "count": 3
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400 數量錯誤",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Cart item count must be an integer between 1 and 999"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Cart item count must be an integer between 1 and 999"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "401 身分驗證失敗",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Authentication required"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Authentication required"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403 非 Customer 帳號",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Customer access required"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Customer access required"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404 購物車項目不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Cart item not found or unavailable"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Cart item not found or unavailable"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "409 庫存不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Insufficient stock"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "goodsId": {
+                            "type": "integer",
+                            "example": 1
+                          },
+                          "requested": {
+                            "type": "integer",
+                            "example": 3
+                          },
+                          "available": {
+                            "type": "integer",
+                            "example": 2
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Insufficient stock",
+                  "details": [
+                    {
+                      "goodsId": 1,
+                      "requested": 3,
+                      "available": 2
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "會員購物車（Customer Token）"
+        ],
+        "summary": "移除購物車商品",
+        "description": "從目前會員購物車移除指定商品。",
+        "operationId": "delete__api_v1_cart_items_goodsId_",
+        "parameters": [
+          {
+            "name": "goodsId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "example": 1
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "204 移除成功"
+          },
+          "401": {
+            "description": "401 身分驗證失敗",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Authentication required"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Authentication required"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "403 非 Customer 帳號",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Customer access required"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Customer access required"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404 購物車項目不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Cart item not found"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Cart item not found"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders": {
+      "post": {
+        "tags": [
+          "訂單與庫存"
+        ],
+        "summary": "建立訂單",
+        "description": "先將商品加入購物車。成功回傳 201 並扣庫存。品項不存在或商品已下架回傳 404。庫存不足回傳 409，details 列出所有庫存不足的商品。",
+        "operationId": "post__api_v1_orders",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "goodsIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "example": 1
+                    }
+                  }
+                }
+              },
+              "example": {
+                "goodsIds": [
+                  1
+                ]
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "404 購物車品項不存在或商品已下架",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Cart item not found or unavailable"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "goodsId": {
+                            "type": "integer",
+                            "example": 1
+                          },
+                          "requested": {
+                            "type": "integer",
+                            "example": 2
+                          },
+                          "available": {
+                            "type": "integer",
+                            "example": 0
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Cart item not found or unavailable",
+                  "details": [
+                    {
+                      "goodsId": 1,
+                      "requested": 2,
+                      "available": 0
+                    },
+                    {
+                      "goodsId": 5,
+                      "requested": null,
+                      "available": 0
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "409 庫存不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "failed"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Insufficient stock"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "goodsId": {
+                            "type": "integer",
+                            "example": 1
+                          },
+                          "requested": {
+                            "type": "integer",
+                            "example": 2
+                          },
+                          "available": {
+                            "type": "integer",
+                            "example": 1
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "status": "failed",
+                  "message": "Insufficient stock",
+                  "details": [
+                    {
+                      "goodsId": 1,
+                      "requested": 2,
+                      "available": 1
+                    },
+                    {
+                      "goodsId": 5,
+                      "requested": 3,
+                      "available": 2
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": [
+          "系統"
+        ],
+        "summary": "健康檢查",
+        "description": "確認 Render 服務與 PostgreSQL 連線是否正常。",
+        "operationId": "get_api_health",
+        "responses": {
+          "200": {
+            "description": "服務與資料庫正常",
+            "content": {
+              "text/plain": {
+                "example": "OK"
+              }
+            }
+          },
+          "503": {
+            "description": "資料庫無法連線",
+            "content": {
+              "text/plain": {
+                "example": "DB Unavailable"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
